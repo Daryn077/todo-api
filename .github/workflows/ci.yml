@@ -1,9 +1,9 @@
-name: CI                      # имя, которое будет видно на GitHub
+name: CI
 
-on: [push]                    # КОГДА запускать: при каждом push
+on: [push]
 
 jobs:
-    test:
+  test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements.txt
-      - run: python -m pytest -v               # 4. запустить тесты
+      - run: python -m pytest -v
