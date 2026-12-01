@@ -11,7 +11,7 @@ def count_tasks():
 
 def create_task(title):
     title = title.strip()            # убрать пробелы по краям
-    # if title == "":
-    #     raise EmptyTitleError()      # правило нарушено → ошибка
+    if title == "":
+        raise EmptyTitleError()      # правило нарушено → ошибка
     dal.add(title)
     return title
