@@ -1,0 +1,14 @@
+name: CI                      # имя, которое будет видно на GitHub
+
+on: [push]                    # КОГДА запускать: при каждом push
+
+jobs:
+  test:                       # название задачи
+    runs-on: ubuntu-latest    # НА ЧЁМ: GitHub даёт чистую машину с Ubuntu
+    steps:                    # ЧТО делать, по шагам:
+      - uses: actions/checkout@v4          # 1. скачать ваш код
+      - uses: actions/setup-python@v5      # 2. установить Python
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt   # 3. установить библиотеки
+      - run: python -m pytest -v               # 4. запустить тесты
