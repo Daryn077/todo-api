@@ -3,12 +3,15 @@ name: CI                      # имя, которое будет видно н�
 on: [push]                    # КОГДА запускать: при каждом push
 
 jobs:
-  test:                       # название задачи
-    runs-on: ubuntu-latest    # НА ЧЁМ: GitHub даёт чистую машину с Ubuntu
-    steps:                    # ЧТО делать, по шагам:
-      - uses: actions/checkout@v4          # 1. скачать ваш код
-      - uses: actions/setup-python@v5      # 2. установить Python
+    test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt   # 3. установить библиотеки
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
       - run: python -m pytest -v               # 4. запустить тесты
